@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Busca de Produtos</title>
+</head>
+<body>
+
+
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Fundo e alinhamento geral */
+body {
+    background: linear-gradient(135deg, #3b82f6, #9333ea);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px;
+    color: #333;
+}
+
+/* Título */
+h1 {
+    color: #fff;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Formulário */
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+input[type="text"] {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    width: 250px;
+    font-size: 16px;
+    outline: none;
+}
+
+button {
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease, transform 0.2s;
+}
+
+button:hover {
+    background: #059669;
+    transform: scale(1.05);
+}
+
+/* Tabela */
+table {
+    border-collapse: collapse;
+    width: 80%;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+th, td {
+    text-align: center;
+    padding: 12px 15px;
+}
+
+th {
+    background-color: #3b82f6;
+    color: white;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+tr:hover {
+    background-color: #dbeafe;
+}
+
+/* Link "Voltar ao cadastro" */
+a {
+    display: inline-block;
+    margin-top: 20px;
+    color: white;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+a:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* Animação */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+    </style>
+
+
+
+
+    <h1>Buscar Produto por Nome</h1>
+
+    <form id="formBusca">
+        <input type="text" id="nome" placeholder="Digite o nome do produto" required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    <table id="tabela" border="1" style="margin-top:20px;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>quantidade em kilos</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        const form = document.getElementById('formBusca');
+        const tbody = document.querySelector('#tabela tbody');
+
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value.trim();
+            if (!nome) return;
+
+            const res = await fetch('/api/buscar?nome=' + encodeURIComponent(nome));
+            const produtos = await res.json();
+
+            tbody.innerHTML = '';
+
+            if (produtos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5">Nenhum produto encontrado.</td></tr>';
+                return;
+            }
+
+            produtos.forEach(p => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${p.id}</td>
+                        <td>${p.nome}</td>
+                        <td>R$ ${parseFloat(p.preco).toFixed(2)}</td>
+                        <td>${p.quantidade}</td>
+                    </tr>`;
+            });
+        });
+    </script>
+
+    <p><a href="index.html">Voltar ao cadastro</a></p>
+    <p><a href="listar.html">Lista materiais</a></p>
+    <p><a href="busca.html">Lista materiais</a></p>
+</body>
+</html>
