@@ -1,6 +1,13 @@
 create database Construtora;
 use Construtora;
 
+CREATE TABLE usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(100) NOT NULL,
+  senha VARCHAR(100) NOT NULL
+);
+
+INSERT INTO usuarios (email, senha) VALUES ('teste@empresa.com', '12345');
 
 create table materiais(	
 id int auto_increment primary key,
@@ -11,5 +18,5 @@ preco DECIMAL(10,2)
 );
 
 select * from materiais;
-
+select * from usuarios
 	
