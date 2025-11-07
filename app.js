@@ -115,6 +115,26 @@ app.post("/deletar", (req, res) => {
 
 });
 
+
+app.post("/atualizar", (req, res) => {
+  const {id, nome, quantidade, preco } = req.body;
+
+  const sql =
+    "UPDATE materiais SET nome = ? , quantidade = ? , preco = ?  WHERE id = ? ";
+
+  connection.query(sql, [nome, quantidade, preco,id], (err) => {
+    if (err) {
+      console.error("Erro ao autalizar dado:", err.message);
+
+      return res.send("❌ Erro ao salvar no banco.");
+    }
+
+    res.send("✅ Dados atualizados  com sucesso!");
+  });
+});
+
+
+
 app.post("/api/login", (req, res) => {
   const { email, senha } = req.body;
 
